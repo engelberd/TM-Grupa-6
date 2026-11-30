@@ -23,3 +23,8 @@ __pycache__/
 **/training_data/*
 
 sparametryzowane_dane.pkl
+
+Project-DIGITS/eval_data/
+Project-DIGITS/eval_ia_data/
+Project-DIGITS/results.csv
+Project-DIGITS/results_ia.csv
