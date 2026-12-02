@@ -12,14 +12,18 @@ def cmvn(X,eps:float = 1e-6):
     stdevs = np.maximum(np.std(X,1),eps)
     return ((X.T - means)/stdevs).T
 
-def extract_eval_features(folder,deltas:bool = False):
+def extract_eval_features(folder,deltas:bool = False,is_cmvn:bool = False):
     feats = {}
     for wav_path in sorted(Path(folder).rglob("*.wav")):
         y, sr = librosa.load(wav_path, sr=16000)
         mf = librosa.feature.mfcc(y=y, sr=sr, n_mfcc=13)
         if deltas:
             mf = append_deltas(mf)
-        feats[wav_path.name.lower()] = cmvn(mf)
+        
+        feats[wav_path.name.lower()] = mf
+        if is_cmvn:
+            feats[wav_path.name.lower()] = cmvn(mf)
+        
     return feats
 
 def append_deltas(mfcc:np.ndarray):
